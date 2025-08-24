@@ -1,0 +1,58 @@
+<?php
+
+use App\Http\Controllers\API\PerimeterController;
+use App\Http\Controllers\API\PresenceController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LBSController;
+use App\Http\Controllers\AbsenceController;
+use App\Http\Controllers\API\AuthController;
+use App\Http\Controllers\API\InfoController;
+use App\Http\Controllers\API\PresenceOutController;
+use App\Http\Controllers\API\StudentDataController;
+use App\Http\Controllers\OfflinePresenceController;
+use App\Http\Controllers\API\HistoryPresenceController;
+
+Route::post('login', [AuthController::class, 'login']);
+Route::post('reset-password', [AuthController::class, 'requestResetPassword']);
+
+Route::middleware('apiAuth')->group(function () {
+    Route::post('change-password', [AuthController::class, 'changePassword']);
+    Route::get('info/student', [InfoController::class, 'student']);
+
+    Route::get('my-presence', [AbsenceController::class, 'store']);
+    Route::post('absence', [AbsenceController::class, 'store']);
+
+    Route::get('lbs/check', [LBSController::class, 'checkPerimeter']);
+    Route::post('presence/offline/store', [OfflinePresenceController::class, 'store']);
+    Route::post('presence-out', [PresenceOutController::class, 'store']);
+    Route::get('presence-out', [PresenceOutController::class, 'check']);
+
+    Route::get('presence/history', [HistoryPresenceController::class, 'index']);
+
+    Route::get('perimeter/location', [PerimeterController::class, 'location']);
+
+    Route::prefix('presence')->group(function() {
+        Route::post('', [PresenceController::class, 'presence']);
+        Route::post('face', [PresenceController::class, 'registerFaceUser']);
+        Route::get('face', [PresenceController::class, 'getFaceUser']);
+    });
+
+    Route::prefix('teacher')->group(function() {
+        Route::get('info', [InfoController::class, 'teacher']);
+        Route::get('presence/today', [HistoryPresenceController::class, 'today']);
+        Route::get('presence', [HistoryPresenceController::class, 'presenceOnDate']);
+        Route::get('students', [StudentDataController::class, 'index']);
+    });
+});
+
+
+//Route::get('/storage/student_faces/{filename}', function ($filename) {
+//    $path = storage_path('app/public/student_faces/' . $filename);
+//
+//    if (!File::exists($path)) {
+//        abort(404);
+//    }
+//
+//    return response()->file($path);
+//});

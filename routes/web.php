@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\History2Controller;
+use App\Http\Controllers\HistoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
@@ -22,6 +24,8 @@ Route::middleware(['auth:web'])->group(function () {
     Route::resource('student', StudentController::class);
     Route::resource('perimeter', PerimeterController::class);
     Route::resource('teacher', TeacherController::class);
+    Route::resource('history', HistoryController::class);
+    Route::resource('history2', History2Controller::class);
     Route::get('reset-password/{token}', [APIAuthController::class, 'verifyToken'])->name('reset-password');
 });
 

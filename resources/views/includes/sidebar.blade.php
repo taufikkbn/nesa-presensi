@@ -34,12 +34,19 @@
                         <span>Data Siswa</span>
                     </a>
                 </li>
-{{--                <li class="sidebar-item  ">--}}
-{{--                    <a href="index.html" class='sidebar-link'>--}}
-{{--                        <i class="bi bi-file-earmark-fill"></i>--}}
-{{--                        <span>Laporan Presensi</span>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
+                <li class="sidebar-title">Presensi</li>
+                <li class="sidebar-item {{ Route::currentRouteName() === 'history.index' ? 'active' : '' }}">
+                    <a href="{{ route('history.index') }}" class='sidebar-link'>
+                        <i class="bi bi-file-earmark-fill"></i>
+                        <span>Presensi Hari Ini</span>
+                    </a>
+                </li>
+                <li class="sidebar-item {{ Route::currentRouteName() === 'history2.index' ? 'active' : '' }}">
+                    <a href="{{ route('history2.index') }}" class='sidebar-link'>
+                        <i class="bi bi-file-earmark-fill"></i>
+                        <span>Presensi Per Siswa</span>
+                    </a>
+                </li>
 
                 <li class="sidebar-title">Setting</li>
                 <li class="sidebar-item  {{ Route::is('perimeter*') ? 'active' : '' }}">
